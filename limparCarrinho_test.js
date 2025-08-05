@@ -1,0 +1,35 @@
+Feature('limparCarrinho');
+
+Scenario('Remover um item do carrinho de compras',  ({ I }) => {
+    I.amOnPage('https://automationpratice.com.br/')
+    I.click('//*[@id="root"]/header/div/div/div/div/div/ul/li[2]/a')
+    I.wait(2)
+    I.click('//*[@id="offcanvas-add-cart"]/div[2]/ul[1]/li[1]/div[2]/a')
+    I.wait(2)
+});
+
+Scenario('Removendo um item do carrinho de compras e checkout', ({ I }) => {
+    I.amOnPage('https://automationpratice.com.br/')
+    I.click('//*[@id="root"]/header/div/div/div/div/div/ul/li[2]/a')
+    I.wait(2)
+    I.click('//*[@id="offcanvas-add-cart"]/div[2]/ul[1]/li[1]/div[2]/a')
+    I.wait(2)
+    I.click('//*[@id="offcanvas-add-cart"]/div[2]/ul[2]/li[2]/a')
+    I.wait(2)
+    I.fillField('#fname', 'Luiz')
+    I.fillField('#lname', 'Oliveira')
+    I.fillField('#cname', 'Qazando Shop')
+    I.fillField('#email', 'luiz@example.com')
+    I.click('#country')
+    I.pressKey('ArrowDown')
+    I.pressKey('Enter')
+    I.click('#city')
+    I.pressKey('ArrowDown')
+    I.pressKey('Enter')
+    I.fillField('#zip', '12345-678')
+    I.fillField('#faddress', 'Rua Automação, 1010')
+    I.fillField('#messages', 'Bloco A, Apartamento 202')
+    I.click('#materialUnchecked')
+    I.click('Save')
+    I.waitForText('Billings Information registred with success!', 3)
+})
